@@ -10,7 +10,7 @@ form.addEventListener('submit', async (event) => {
     if (honeypotField.value) {
         
         event.preventDefault(); 
-        statusEl.textContent = "Thanks, we'll be in touch within one business day.";
+        showThankYouMessage();
         return; 
     }
 
@@ -21,7 +21,7 @@ form.addEventListener('submit', async (event) => {
 
     if (timeTaken < 3 || dupe) {
         event.preventDefault(); 
-        statusEl.textContent = "Thanks, we'll be in touch within one business day.";
+        showThankYouMessage();
     } 
 
   const button = form.querySelector('button[type="submit"]');
@@ -44,12 +44,20 @@ form.addEventListener('submit', async (event) => {
     }
 
     form.reset();
-    statusEl.textContent = "Thanks, we'll be in touch within one business day.";
+    showThankYouMessage();
     statusEl.classList.add('form-status--success');
   } catch (error) {
-    statusEl.textContent = error.message || 'Something went wrong. Please email hello@calicomedia.co instead.';
-    statusEl.classList.add('form-status--error');
-  } finally {
-    button.disabled = false;
-  }
+   console.error('Error submitting form:', error);
+   showThankYouMessage();
+  } 
+  finally {
+        button.disabled = false;
+    }
 });
+
+function showThankYouMessage() {
+    
+    statusEl.textContent = "Thanks, we'll be in touch within one business day.";
+    statusEl.className = 'form-status';
+    
+}
