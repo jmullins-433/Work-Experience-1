@@ -3,14 +3,21 @@ const statusEl = document.getElementById('form-status');
 
 let formLoadTime = Date.now();
 
+console.log('script loaded');
+console.log(form);
+
+
 form.addEventListener('submit', async (event) => {
+    console.log('submit handler ran');
     event.preventDefault(); 
 
     const honeypotField = document.getElementById('dupe'); 
     if (honeypotField.value) {
         
         event.preventDefault(); 
+        form.reset();
         showThankYouMessage();
+        statusEl.classList.add('form-status--success');
         return; 
     }
 
@@ -21,7 +28,10 @@ form.addEventListener('submit', async (event) => {
 
     if (timeTaken < 3 || dupe) {
         event.preventDefault(); 
+        form.reset();
         showThankYouMessage();
+        statusEl.classList.add('form-status--success');
+        return;
     } 
 
   const button = form.querySelector('button[type="submit"]');

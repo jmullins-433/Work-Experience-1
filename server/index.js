@@ -18,6 +18,18 @@ app.post('/contact', (req, res) => {
     return res.status(400).json({ ok: false, error: 'Please fill in your name, email and message.' });
   }
 
+  const formLoadTime = Number(req.body.formLoadTime);
+
+// Silently drop spam, but return the usual success response.
+if (
+  (typeof req.body.dupe === 'string' && req.body.dupe.trim() !== '') ||
+  !Number.isFinite(formLoadTime) ||
+  Date.now() - formLoadTime < 3000
+) {
+  return res.json({ ok: true });
+}
+
+
   sendToSupport({ name, email, message });
   res.json({ ok: true });
 });
