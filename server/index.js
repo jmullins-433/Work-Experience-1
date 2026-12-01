@@ -20,7 +20,7 @@ app.post('/contact', (req, res) => {
 
   const formLoadTime = Number(req.body.formLoadTime);
 
-// Silently drop spam, but return the usual success response.
+
 if (
   (typeof req.body.dupe === 'string' && req.body.dupe.trim() !== '') ||
   !Number.isFinite(formLoadTime) ||

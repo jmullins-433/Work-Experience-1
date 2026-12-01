@@ -3,12 +3,8 @@ const statusEl = document.getElementById('form-status');
 
 let formLoadTime = Date.now();
 
-console.log('script loaded');
-console.log(form);
-
-
 form.addEventListener('submit', async (event) => {
-    console.log('submit handler ran');
+    
     event.preventDefault(); 
 
     const honeypotField = document.getElementById('dupe'); 
@@ -40,6 +36,7 @@ form.addEventListener('submit', async (event) => {
   statusEl.className = 'form-status';
 
   const data = Object.fromEntries(new FormData(form));
+        data.formLoadTime = formLoadTime;
 
   try {
     const response = await fetch('/contact', {
