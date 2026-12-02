@@ -10,6 +10,7 @@ app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, '..', 'public'), { extensions: ['html'] }));
 
 app.post('/contact', (req, res) => {
+  console.log('📥 /contact hit! Elapsed ms:', Date.now() - Number(req.body.formLoadTime), 'Body:', req.body); // <-- Temporary debug log
   const name = typeof req.body.name === 'string' ? req.body.name.trim() : '';
   const email = typeof req.body.email === 'string' ? req.body.email.trim() : '';
   const message = typeof req.body.message === 'string' ? req.body.message.trim() : '';
@@ -28,7 +29,7 @@ app.post('/contact', (req, res) => {
   if (!name || !email || !message) {
     return res.status(400).json({ ok: false, error: 'Please fill in your name, email and message.' });
   }
-
+  console.log('✅ Passed bot checks — calling sendToSupport:', { name, email, message });
   sendToSupport({ name, email, message });
   res.json({ ok: true });
 });

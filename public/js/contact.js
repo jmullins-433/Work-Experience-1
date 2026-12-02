@@ -8,7 +8,10 @@ form.addEventListener('submit', async (event) => {
 
   const formSubmitTime = Date.now();
   const timeTaken = (formSubmitTime - formLoadTime) / 1000; 
+  
   const dupe = document.getElementById('dupe').value;
+
+
 
 
   if (timeTaken < 3 || dupe) {
@@ -20,11 +23,12 @@ form.addEventListener('submit', async (event) => {
 
   const button = form.querySelector('button[type="submit"]');
   button.disabled = true;
-  statusEl.textContent = '';
+  statusEl.textContent = ''; 
   statusEl.className = 'form-status';
 
   const data = Object.fromEntries(new FormData(form));
   data.formLoadTime = formLoadTime;
+  
 
   try {
     const response = await fetch('/contact', {
